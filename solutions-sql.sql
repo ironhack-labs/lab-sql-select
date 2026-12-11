@@ -30,24 +30,24 @@ ORDER BY count_title DESC;
 
 SELECT
 au.au_id,  au.au_lname, au.au_fname,
-SUM(tt.ytd_sales) AS total
+SUM(s.qty) AS total_sales
 FROM authors AS au
 LEFT JOIN titleauthor AS ta
 ON au.au_id = ta.au_id
-LEFT JOIN titles AS tt
-ON ta.title_id = tt.title_id
+LEFT JOIN sales AS s
+ON ta.title_id = s.title_id
 GROUP BY au.au_id, au.au_lname, au.au_fname
-ORDER BY total DESC
+ORDER BY total_sales DESC
 LIMIT 3;
 
 ---CHALLENGE4----
 SELECT
 au.au_id,  au.au_lname, au.au_fname,
-SUM(tt.ytd_sales) AS total
+SUM(s.qty) AS total_sales
 FROM authors AS au
 LEFT JOIN titleauthor AS ta
 ON au.au_id = ta.au_id
-LEFT JOIN titles AS tt
-ON ta.title_id = tt.title_id
+LEFT JOIN sales AS s
+ON ta.title_id = s.title_id
 GROUP BY au.au_id, au.au_lname, au.au_fname
-ORDER BY total DESC
+ORDER BY total_sales DESC;
